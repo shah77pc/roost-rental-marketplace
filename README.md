@@ -12,7 +12,32 @@ The Express server separates account, listing, booking, and wishlist routes unde
 
 Passwords use salted scrypt hashes. Sessions use random cookie tokens, store only SHA-256 token hashes in SQLite, and set an HttpOnly, SameSite=Lax cookie. This is a local prototype; the repository does not include a deployment configuration or a production security review.
 
-`server/seed.js` creates fictional demo hosts and stays. Listing and avatar images are loaded from external placeholder-image services at runtime; no photographs or live database records are bundled. `data/` is generated locally and ignored by Git.
+`server/seed.js` creates fictional demo hosts and stays. Listing and avatar images are loaded from external placeholder-image services at runtime; no live database records are bundled. The screenshots below capture placeholder photos as rendered by the browser. `data/` is generated locally and ignored by Git.
+
+```mermaid
+flowchart LR
+    Browser["Browser · vanilla JS SPA"] -->|JSON requests| App["Express app"]
+    App --> Session["Session loading and JSON guard"]
+    Session --> Routes["Auth · listings · bookings · wishlist routes"]
+    Routes --> DB["SQLite · users, stays, trips, reviews, wishlists"]
+    Browser -->|HTML, CSS, JS| Static["public/ static files"]
+    App --> Static
+    Seed["Fictional seed records"] --> DB
+```
+
+The server uses `server/app.js` for middleware and routing, `server/auth.js` for password and session handling, `server/routes/` for API behavior, and `server/db.js` for schema and transaction helpers. The client reads the JSON endpoints and changes views through browser navigation.
+
+## Screenshots from the local demo
+
+These captures show the running application with its fictional seed records in an in-memory SQLite database. Images are supplied at runtime by external placeholder-image services, so they may not depict the named properties or locations. No real accounts, bookings, or live database files were used.
+
+**Search and listing grid**
+
+![Roost home page with search and sample stays](docs/home-demo.png)
+
+**Listing details and reservation form**
+
+![Roost sample listing detail with gallery and reservation form](docs/listing-demo.png)
 
 ## Features
 
