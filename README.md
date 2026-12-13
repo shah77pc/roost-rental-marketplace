@@ -2,17 +2,17 @@
 
 Roost is a full-stack vacation-rental marketplace prototype. Guests search for stays, browse listing details with an availability calendar, book dates, cancel upcoming trips, leave reviews after a stay, and save favourites to a wishlist. Hosts create, edit and delete their own listings and see every reservation made on them.
 
-The backend is Node.js with Express 5 and the built-in `node:sqlite` module. The frontend is plain static HTML, CSS and JavaScript served from `public/`, with no build step.
+The backend is Node.js with Express 5 and the built-in `node:sqlite` module. The frontend is plain static HTML, CSS and JavaScript served directly from `public/`.
 
 ## Architecture
 
-The Express server separates account, listing, booking, and wishlist routes under `/api`. `server/app.js` applies JSON parsing, session loading, route handlers, static-file serving, and a common error response. The frontend is an HTML/CSS/JavaScript single-page application in `public/`; it calls the same API and needs no build step.
+The Express server separates account, listing, booking, and wishlist routes under `/api`. `server/app.js` applies JSON parsing, session loading, route handlers, static-file serving, and a common error response. The HTML/CSS/JavaScript single-page application in `public/` calls the same API directly.
 
 `server/db.js` creates the SQLite schema for users, sessions, listings, bookings, reviews, and wishlists. Database constraints and indexes support the relationships used by the routes. Booking overlap checks run inside a transaction, so competing requests cannot reserve the same dates through the normal booking path.
 
-Passwords use salted scrypt hashes. Sessions use random cookie tokens, store only SHA-256 token hashes in SQLite, and set an HttpOnly, SameSite=Lax cookie. This is a local prototype; the repository does not include a deployment configuration or a production security review.
+Passwords use salted scrypt hashes. Sessions use random cookie tokens, store SHA-256 token hashes in SQLite, and set an HttpOnly, SameSite=Lax cookie. The application runs as a local prototype.
 
-`server/seed.js` creates fictional demo hosts and stays. Listing and avatar images are loaded from external placeholder-image services at runtime; no live database records are bundled. The screenshots below capture placeholder photos as rendered by the browser. `data/` is generated locally and ignored by Git.
+`server/seed.js` creates fictional demo hosts and stays. Listing and avatar images load from external placeholder-image services at runtime. The screenshots below capture those images as rendered by the browser. `data/` is generated locally and ignored by Git.
 
 ```mermaid
 flowchart LR
@@ -29,7 +29,7 @@ The server uses `server/app.js` for middleware and routing, `server/auth.js` for
 
 ## Screenshots from the local demo
 
-These captures show the running application with its fictional seed records in an in-memory SQLite database. Images are supplied at runtime by external placeholder-image services, so they may not depict the named properties or locations. No real accounts, bookings, or live database files were used.
+These captures show the running application with fictional seed records in an in-memory SQLite database. Images come from external placeholder-image services and serve as visual examples for the demo.
 
 **Search and listing grid**
 
