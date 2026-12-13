@@ -1,0 +1,435 @@
+/* Account area: auth (login / signup / account), trips, wishlist. */
+
+/* ---------- Shared bits within account views ---------- */
+.auth-page .field-error:empty,
+.auth-account .field-error:empty,
+.trips-review-form .field-error:empty {
+  display: none;
+}
+
+/* ---------- Login / signup ---------- */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--header-h) - 160px);
+  padding-top: 48px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius-lg);
+}
+
+.auth-title {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.auth-subtitle {
+  margin: 0 0 24px;
+}
+
+.auth-form .btn-block {
+  margin-top: 4px;
+}
+
+.auth-demo {
+  margin-top: 20px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.auth-demo p {
+  margin: 0;
+  word-break: break-word;
+}
+
+.auth-switch {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-switch a:hover {
+  color: var(--brand-dark);
+}
+
+/* ---------- Account settings ---------- */
+.auth-account-sub {
+  margin: -8px 0 24px;
+}
+
+.auth-account-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.auth-account-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-account-preview p {
+  margin: 0;
+}
+
+.auth-preview-avatar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.auth-preview-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.auth-account-preview .btn {
+  margin-top: 8px;
+}
+
+.auth-account-form {
+  max-width: 640px;
+}
+
+.auth-account-form .section-title {
+  margin-top: 0;
+}
+
+.auth-bio {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.auth-account-actions {
+  padding-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .auth-account-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .auth-account-preview {
+    position: static;
+  }
+  .auth-account-form {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding-top: 16px;
+  }
+  .auth-card {
+    padding: 24px 20px;
+    box-shadow: none;
+  }
+  .auth-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Trips ---------- */
+.trips-tabs {
+  margin-bottom: 24px;
+}
+
+.trips-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tab.is-active .trips-tab-count {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}
+
+.trips-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.trips-card {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.trips-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.trips-card-media {
+  display: block;
+  position: relative;
+  min-height: 190px;
+  background: var(--bg-soft);
+}
+
+.trips-card-media img,
+.trips-card-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trips-card-placeholder {
+  background: linear-gradient(135deg, var(--brand-soft), var(--bg-soft));
+}
+
+.trips-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+  min-width: 0;
+}
+
+.trips-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.trips-card-heading {
+  min-width: 0;
+}
+
+.trips-card-heading p {
+  margin: 4px 0 0;
+}
+
+.trips-card-title {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.trips-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.trips-card-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.trips-card-head .badge {
+  flex-shrink: 0;
+}
+
+.trips-card-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 20px;
+  margin: 0;
+}
+
+.trips-card-meta dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.trips-card-meta dd {
+  margin: 2px 0 0;
+}
+
+.trips-review {
+  padding: 12px 14px;
+  background: var(--bg-soft);
+  border-radius: var(--radius-sm);
+}
+
+.trips-review-head {
+  gap: 8px;
+}
+
+.trips-review-comment {
+  margin: 6px 0 0;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.trips-stars {
+  color: var(--brand);
+  letter-spacing: 1px;
+}
+
+.trips-stars-off {
+  color: var(--border);
+}
+
+.trips-card-actions {
+  margin-top: auto;
+  gap: 8px;
+}
+
+.trips-cancel-btn {
+  color: var(--danger);
+  border-color: currentColor;
+}
+
+@media (max-width: 720px) {
+  .trips-card {
+    grid-template-columns: 1fr;
+  }
+  .trips-card-media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .trips-card-body {
+    padding: 16px;
+  }
+  .trips-card-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* Review modal: star picker */
+.trips-rating-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.trips-rating-field legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.trips-star-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.trips-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--border);
+  cursor: pointer;
+  transition: color 0.12s ease, transform 0.12s ease;
+}
+
+.trips-star:hover {
+  transform: scale(1.1);
+}
+
+.trips-star.is-on {
+  color: var(--brand);
+}
+
+.trips-star:has(input:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.trips-star-label {
+  margin-left: 10px;
+  min-width: 90px;
+}
+
+.trips-review-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.trips-review-form p {
+  margin-top: 0;
+}
+
+/* ---------- Wishlist ---------- */
+.wishlist-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 24px;
+}
+
+.wishlist-header .page-title {
+  margin: 0;
+}
+
+.wishlist-count {
+  margin: 0;
+}
+
+.wishlist-grid .listing-card {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wishlist-grid .listing-card.wishlist-removing {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trips-card,
+  .trips-star,
+  .wishlist-grid .listing-card {
+    transition: none;
+  }
+}
