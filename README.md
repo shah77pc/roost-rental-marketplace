@@ -1,5 +1,7 @@
 # Roost
 
+[![Roost API tests](https://github.com/shah77pc/roost-rental-marketplace/actions/workflows/tests.yml/badge.svg)](https://github.com/shah77pc/roost-rental-marketplace/actions/workflows/tests.yml)
+
 Roost is a full-stack vacation-rental marketplace prototype. Guests search for stays, browse listing details with an availability calendar, book dates, cancel upcoming trips, leave reviews after a stay, and save favourites to a wishlist. Hosts create, edit and delete their own listings and see every reservation made on them.
 
 The backend is Node.js with Express 5 and the built-in `node:sqlite` module. The frontend is plain static HTML, CSS and JavaScript served directly from `public/`.
