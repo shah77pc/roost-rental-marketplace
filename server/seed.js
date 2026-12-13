@@ -5,14 +5,14 @@ import { today, addDays, nightsBetween, PROPERTY_TYPES, AMENITIES } from './util
 const DEMO_PASSWORD = 'password123';
 
 const USERS = [
-  { id: 1, name: 'Alex Rivera', email: 'demo@roost.test', img: 12, bio: 'Product designer from Denver who plans every trip around a great coffee shop and a long hike. Hosting a few favourite spots of my own, too.' },
-  { id: 2, name: 'Maya Chen', email: 'maya@roost.test', img: 47, bio: 'Architect splitting time between Brooklyn and Lisbon. I love old buildings with good bones and fresh light.' },
-  { id: 3, name: 'Jonas Weber', email: 'jonas@roost.test', img: 33, bio: 'Photographer chasing northern skies. I host design-minded lofts in cities I would happily live in.' },
-  { id: 4, name: 'Priya Nair', email: 'priya@roost.test', img: 45, bio: 'Former hotelier turned villa host. Fresh flowers, slow breakfasts and sea views are my love language.' },
-  { id: 5, name: 'Lucas Moreau', email: 'lucas@roost.test', img: 53, bio: 'Mountain guide and ski instructor. My cabins are built for muddy boots and big appetites.' },
-  { id: 6, name: 'Sofia Alvarez', email: 'sofia@roost.test', img: 44, bio: 'Surfer, cook and local-food evangelist. Ask me for taco recommendations anywhere on the planet.' },
-  { id: 7, name: 'Kenji Tanaka', email: 'kenji@roost.test', img: 59, bio: 'Restoring traditional homes is my craft. I believe a good stay should feel quiet, considered and calm.' },
-  { id: 8, name: 'Amara Okafor', email: 'amara@roost.test', img: 49, bio: 'Travel writer with a soft spot for coastal towns and old medinas. Happy to share my notebook of hidden gems.' },
+  { id: 1, name: 'Alex Rivera', email: 'demo@roost.test', bio: 'Product designer from Denver who plans every trip around a great coffee shop and a long hike. Hosting a few favourite spots of my own, too.' },
+  { id: 2, name: 'Maya Chen', email: 'maya@roost.test', bio: 'Architect splitting time between Brooklyn and Lisbon. I love old buildings with good bones and fresh light.' },
+  { id: 3, name: 'Jonas Weber', email: 'jonas@roost.test', bio: 'Photographer chasing northern skies. I host design-minded lofts in cities I would happily live in.' },
+  { id: 4, name: 'Priya Nair', email: 'priya@roost.test', bio: 'Former hotelier turned villa host. Fresh flowers, slow breakfasts and sea views are my love language.' },
+  { id: 5, name: 'Lucas Moreau', email: 'lucas@roost.test', bio: 'Mountain guide and ski instructor. My cabins are built for muddy boots and big appetites.' },
+  { id: 6, name: 'Sofia Alvarez', email: 'sofia@roost.test', bio: 'Surfer, cook and local-food evangelist. Ask me for taco recommendations anywhere on the planet.' },
+  { id: 7, name: 'Kenji Tanaka', email: 'kenji@roost.test', bio: 'Restoring traditional homes is my craft. I believe a good stay should feel quiet, considered and calm.' },
+  { id: 8, name: 'Amara Okafor', email: 'amara@roost.test', bio: 'Travel writer with a soft spot for coastal towns and old medinas. Happy to share my notebook of hidden gems.' },
 ];
 
 const LISTINGS = [
@@ -359,7 +359,7 @@ export async function seed() {
         email: u.email,
         name: u.name,
         password_hash: hashes[i],
-        avatar_url: `https://i.pravatar.cc/150?img=${u.img}`,
+        avatar_url: null,
         bio: u.bio,
         created_at: addDays(t, -(540 - i * 25)) + ' 09:00:00',
       });

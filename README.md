@@ -12,7 +12,7 @@ The Express server separates account, listing, booking, and wishlist routes unde
 
 Passwords use salted scrypt hashes. Sessions use random cookie tokens, store SHA-256 token hashes in SQLite, and set an HttpOnly, SameSite=Lax cookie. The application runs as a local prototype.
 
-`server/seed.js` creates fictional demo hosts and stays. Listing and avatar images load from external placeholder-image services at runtime. The screenshots below capture those images as rendered by the browser. `data/` is generated locally and ignored by Git.
+`server/seed.js` creates fictional demo hosts and stays. Demo hosts use initial avatars. Listing photos load from [Lorem Picsum](https://picsum.photos/) at runtime; Picsum sources its placeholder photos from [Unsplash](https://unsplash.com/license/). The screenshot below shows these photos as rendered by the browser. `data/` is generated locally and ignored by Git.
 
 ```mermaid
 flowchart LR
@@ -27,17 +27,13 @@ flowchart LR
 
 The server uses `server/app.js` for middleware and routing, `server/auth.js` for password and session handling, `server/routes/` for API behavior, and `server/db.js` for schema and transaction helpers. The client reads the JSON endpoints and changes views through browser navigation.
 
-## Screenshots from the local demo
+## Screenshot from the local demo
 
-These captures show the running application with fictional seed records in an in-memory SQLite database. Images come from external placeholder-image services and serve as visual examples for the demo.
+This capture shows the running application with fictional seed records in an in-memory SQLite database. Listing photos are external placeholders from Lorem Picsum and are unrelated to the fictional stays.
 
 **Search and listing grid**
 
 ![Roost home page with search and sample stays](docs/home-demo.png)
-
-**Listing details and reservation form**
-
-![Roost sample listing detail with gallery and reservation form](docs/listing-demo.png)
 
 ## Features
 
@@ -96,6 +92,7 @@ The demo user (Alex Rivera) has the following seeded data:
 | Variable  | Default            | Purpose                                              |
 | --------- | ------------------ | ---------------------------------------------------- |
 | `PORT`    | `3000`             | HTTP port.                                           |
+| `HOST`    | `127.0.0.1`        | Listener address for the local demo.                |
 | `DB_PATH` | `data/roost.db`    | SQLite file path. `:memory:` gives a throwaway DB.   |
 
 ## Project layout
